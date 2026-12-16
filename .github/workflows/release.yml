@@ -37,14 +37,14 @@ jobs:
           echo "major=$MAJOR" >> $GITHUB_OUTPUT
           echo "minor=$MINOR" >> $GITHUB_OUTPUT
 
-      - uses: EndBug/add-and-commit@v9
+      - uses: EndBug/add-and-commit@v11
         with:
           add: 'package.json package-lock.json'
           default_author: github_actor
           message: 'Bump to v${{ steps.get-version.outputs.version }}'
           push: true
 
-      - uses: EndBug/add-and-commit@v9
+      - uses: EndBug/add-and-commit@v11
         id: commit
         with:
           add: '*/dist/* --force'
